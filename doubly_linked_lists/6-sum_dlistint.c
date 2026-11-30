@@ -2,8 +2,8 @@
 #include "lists.h"
 
 /**
- * dlistint_len - return the lenght of the list
- * @h: pointer to the start of the nodes
+ * sum_dlistint - return the sum of "n" in the list
+ * @head: pointer to the start of the nodes
  *
  * Return: size_t count of nodes
  */
