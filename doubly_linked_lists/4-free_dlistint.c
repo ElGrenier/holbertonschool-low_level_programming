@@ -4,9 +4,8 @@
 /**
  * free_dlistint - free a double linked list
  * @head: pointer to the start of the nodes
- * @n: an int inside the new node
  *
- * Return: A new dlistint_t node
+ * Return: Nothing
  */
 void free_dlistint(dlistint_t *head)
 {
