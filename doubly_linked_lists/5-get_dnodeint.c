@@ -2,8 +2,9 @@
 #include "lists.h"
 
 /**
- * free_dlistint - free a double linked list
+ * get_dnodeint_at_index - get an node at index position
  * @head: pointer to the start of the nodes
+ * @index: The index of the node to get
  *
  * Return: Nothing
  */
