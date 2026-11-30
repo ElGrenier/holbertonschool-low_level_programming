@@ -11,37 +11,36 @@
  */
 dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 {
-	dlistint_t *new;
-	dlistint_t *temp;
-	unsigned int i;
+    dlistint_t *new;
+    dlistint_t *temp;
+    unsigned int i;
 
-	temp = *h;
-	new = malloc(sizeof(dlistint_t));
-	if (new == NULL)
-		return (NULL);
+    if (h == NULL)
+        return (NULL);
 
-	new->n = n;
+    if (idx == 0)
+        return (add_dnodeint(h, n));
 
-	if (*h == NULL)
-		*h = new;
-	else
-	{
-		while (i < idx && temp->next != NULL)
-		{
-			/* Move the temp until the index is good (or the next is null)*/
-			temp = temp->next;
-		}
-		if (temp->next == NULL)
-		{
-			free(new);
-			return (NULL);
-		}
+    temp = *h;
+    /* aller au nœud d'index idx - 1 (celui juste avant la position voulue) */
+    for (i = 0; temp != NULL && i < idx - 1; i++)
+        temp = temp->next;
 
-		/* temp is the node before the one to be implented*/
-		new->prev = temp;
-		new->next = temp->next;
-		temp->next = new;
-	}
+    if (temp == NULL)               /* idx dépasse la taille de la liste */
+        return (NULL);
 
-	return (new);
+    if (temp->next == NULL)         /* insertion à la fin */
+        return (add_dnodeint_end(h, n));
+
+    new = malloc(sizeof(dlistint_t));
+    if (new == NULL)
+        return (NULL);
+
+    new->n = n;
+    new->prev = temp;
+    new->next = temp->next;
+    temp->next->prev = new;
+    temp->next = new;
+
+    return (new);
 }
