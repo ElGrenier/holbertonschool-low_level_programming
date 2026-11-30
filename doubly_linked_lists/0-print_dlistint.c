@@ -2,7 +2,7 @@
 #include "lists.h"
 
 /**
- * print_list - print the full single linked list
+ * print_dlistint - print the full doubly linked list
  * @h: pointer to the start of the nodes
  *
  * Return: size_t count of nodes
