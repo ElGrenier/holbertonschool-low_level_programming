@@ -19,15 +19,15 @@ int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 		return (-1);
 
 
-    if (index == 0)
-    {
-        temp = (*head)->next;
-        free(*head);
-        *head = temp;
-        if (temp != NULL)
-            temp->prev = NULL;
-        return (1);
-    }
+	if (index == 0)
+	{
+		temp = (*head)->next;
+		free(*head);
+		*head = temp;
+		if (temp != NULL)
+			temp->prev = NULL;
+		return (1);
+	}
 
 	temp = *head;
 	/* aller au nœud juste avant celui à supprimer */
