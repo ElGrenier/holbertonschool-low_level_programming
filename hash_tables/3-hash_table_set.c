@@ -42,7 +42,8 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 	if (new_node == NULL)
 		return (0);
 
-	if (new_node->key = strdup(key) == NULL)
+	new_node->key = strdup(key);
+	if (new_node->key == NULL)
 	{
 		free(new_node);
 		return (0);
