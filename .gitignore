@@ -17,3 +17,5 @@ benchmarking/baseline_loop.c
 benchmarking/comparison_algorithms.c
 benchmarking/instrumentation
 ai_memory_visualizer_valgrind_tracer/programs
+secure_data_handling/.vscode/launch.json
+secure_data_handling/.vscode/tasks.json
