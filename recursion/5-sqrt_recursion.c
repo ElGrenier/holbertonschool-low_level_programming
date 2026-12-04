@@ -9,7 +9,7 @@
  */
 int helper(int n, int i)
 {
-	if (i > n / i)          /* équivalent à i*i > n, sans risque de dépassement */
+	if (i > n / i)   /* équivalent à i*i > n */
 		return (-1);
 	if (i * i == n)
 		return (i);
