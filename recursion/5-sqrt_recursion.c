@@ -7,7 +7,7 @@
  *
  * Return: la racine si elle existe, sinon -1
  */
-static int helper(int n, int i)
+int helper(int n, int i)
 {
 	if (i > n / i)          /* équivalent à i*i > n, sans risque de dépassement */
 		return (-1);
