@@ -8,7 +8,7 @@
  *
  * Return: 1 si le nombre est premier, 0 sinon
  */
-static int check(int n, int i)
+int check(int n, int i)
 {
 	if (i * i > n)
 		return (1);
