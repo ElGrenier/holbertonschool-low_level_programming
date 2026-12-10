@@ -20,21 +20,21 @@ return (len);
 }
 
 /**
- * read_textfile - Reads a text file and prints it to the POSIX output.
- * @filename: The name of the file to read.
- * @letters: The number of letters to read and print.
+ * create_file - Creates a file and writes text content to it.
+ * @filename: The name of the file to create.
+ * @text_content: The text to write to the file.
  *
- * Return: The actual number of letters read and printed, or 0 on failure.
+ * Return: 1 on success, -1 on failure.
  */
 int create_file(const char *filename, char *text_content)
 {
-	int fd, bytes_written;
-	char *buffer;
+	int fd;
+	ssize_t bytes_written, length;
 
 	if (filename == NULL)
 		return (-1);
 
-	fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 600);
+	fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0600);
 	if (fd == -1)
 		return (-1);
 	
@@ -44,23 +44,15 @@ int create_file(const char *filename, char *text_content)
 		return (1);
 	}
 
-	buffer = malloc(sizeof(char) * (_strlen(text_content) + 1));
-	if (buffer == NULL)
+
+	length = _strlen(text_content);
+	bytes_written = write(fd, text_content, length);
+	if (bytes_written != length)
 	{
 		close(fd);
 		return (-1);
 	}
 
-	*buffer = text_content;
-	bytes_written = write(fd, buffer, _strlen(text_content));
-	if (bytes_written == -1)
-	{
-		free(buffer);
-		close(fd);
-		return (-1);
-	}
-
-	free(buffer);
 	close(fd);
 	return (1);
 }
