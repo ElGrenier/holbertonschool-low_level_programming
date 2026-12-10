@@ -28,7 +28,7 @@ void close_fd(int fd)
  *
  * Return: 1 on success, -1 on failure.
  */
-int main (int argc, char *argv[])
+int main(int argc, char *argv[])
 {
 	int entry_fd, exit_fd;
 	ssize_t bytes_written, size_read;
@@ -39,7 +39,6 @@ int main (int argc, char *argv[])
 		dprintf(STDERR_FILENO, "Usage: cp file_from file_to\n");
 		exit(97);
 	}
-
 	entry_fd = open(argv[1], O_RDONLY);
 	if (entry_fd == -1)
 	{
@@ -54,7 +53,6 @@ int main (int argc, char *argv[])
 		close_fd(entry_fd);
 		exit(99);
 	}
-
 	size_read = read(entry_fd, buffer, 1024);
 	while (size_read > 0)
 	{
@@ -63,7 +61,6 @@ int main (int argc, char *argv[])
 		{
 			dprintf(STDERR_FILENO, "Error: Can't write to %s\n", argv[2]);
 			close_fd(entry_fd);
-
 			close_fd(exit_fd);
 			exit(99);
 		}
