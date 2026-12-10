@@ -2,7 +2,7 @@
 #include <unistd.h>
 #include <fcntl.h>
 #include <stdlib.h>
-
+#include <stdio.h>
 
 /**
  * close_fd - Closes a file descriptor.
